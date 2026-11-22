@@ -1,0 +1,37 @@
+[project]
+name = "recognition"
+version = "0.1.0"
+description = "CS5330 Project 5: recognition using deep networks"
+requires-python = ">=3.14"
+dependencies = [
+    "torch",
+    "torchvision",
+    "matplotlib",
+    "opencv-python",
+    "numpy",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+# Task 5 only; kept separate so tasks 1-4 don't pull in ultralytics
+yolo = ["ultralytics"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/recognition"]
+
+# PyPI's Windows torch wheels are CPU-only; route torch to the CUDA 13.0 index
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+torchvision = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
