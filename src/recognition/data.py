@@ -1,3 +1,4 @@
+import torch
 from torchvision import transforms
 
 def calculate_mean_std(dataset_cls):
