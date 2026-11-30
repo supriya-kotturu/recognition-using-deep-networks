@@ -46,3 +46,45 @@ class NeuralNetwork(nn.Module):
         x = x.flatten(1)
         x = F.relu(self.fc1(x))
         return F.log_softmax(self.fc2(x), dim=1)
+
+
+ACTIVATIONS = {
+    "relu": F.relu,
+    "sigmoid": torch.sigmoid,
+    "tanh": torch.tanh,
+    "gelu": F.gelu,
+    "leaky_relu": F.leaky_relu,
+}
+
+
+# Task 4: same layout as NeuralNetwork, with the swept settings exposed as arguments.
+# `activation` is used after both conv blocks and fc1; `output_head` optionally squashes the
+# final logits ("relu" or "sigmoid") before log_softmax, to test what the output layer tolerates.
+class ConfigurableCNN(nn.Module):
+    # builds the layers; fc1's input size is measured with a dummy pass so filter counts can change
+    def __init__(self, conv1_filters=10, conv2_filters=20, dropout=0.5, fc_nodes=50,
+                 activation="relu", output_head="none"):
+        super().__init__()
+        self.act = ACTIVATIONS[activation]
+        self.head = {"none": None, "relu": F.relu, "sigmoid": torch.sigmoid}[output_head]
+        self.conv1 = nn.Conv2d(1, conv1_filters, kernel_size=5)
+        self.conv2 = nn.Conv2d(conv1_filters, conv2_filters, kernel_size=5)
+        self.dropout = nn.Dropout(dropout)
+        with torch.no_grad():
+            flat = self._features(torch.zeros(1, 1, 28, 28)).shape[1]
+        self.fc1 = nn.Linear(flat, fc_nodes)
+        self.fc2 = nn.Linear(fc_nodes, 10)
+
+    # conv1 -> pool -> act -> conv2 -> dropout -> pool -> act -> flatten
+    def _features(self, x):
+        x = self.act(F.max_pool2d(self.conv1(x), 2))
+        x = self.act(F.max_pool2d(self.dropout(self.conv2(x)), 2))
+        return x.flatten(1)
+
+    # forward pass: batch [N,1,28,28] -> log-probabilities [N,10]
+    def forward(self, x):
+        x = self.act(self.fc1(self._features(x)))
+        x = self.fc2(x)
+        if self.head is not None:
+            x = self.head(x)
+        return F.log_softmax(x, dim=1)

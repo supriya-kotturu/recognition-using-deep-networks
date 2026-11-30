@@ -25,3 +25,17 @@
 - Adaptive threshold: compares each pixel with its own neighbourhood, so it copes with the uneven lighting. A large offset (C=40) rejects faint pencil. The paper edge and shadow have to be removed with size and border filters.
 
 **Choice:** 3. All 10 digits segment cleanly; 9/10 classified correctly (the crossed 7 is read as 9).
+
+## D-03: Data split for the Task 4 sweep
+
+**Options**
+1. **50k / 10k / 10k** (train / val / test): carve validation out of the official training set and keep the official test set.
+2. **60k / – / 10k:** no validation set; pick winners on test accuracy.
+3. **30k / 10k / 30k:** pool all 70k images and re-split, so the test set is as large as the training set.
+
+**Trade-offs**
+- 50/10/10: the most training data while keeping selection honest. Test accuracy is measured on 10k images (about ±0.3% standard error).
+- No validation: matches Task 1, but choosing winners on the test set biases the final test number upward.
+- 30/10/30: test estimates are less noisy (about ±0.2%), but every model gets 40% less training data, so all accuracies should drop.
+
+**Choice:** run the full sweep on both 50/10/10 and 30/10/30 and compare. Supriya chose 30/10/30 to test whether a larger test set changes the conclusions. Hypothesis to check: absolute accuracy drops with 30k training images, but the ranking of settings stays mostly the same.
