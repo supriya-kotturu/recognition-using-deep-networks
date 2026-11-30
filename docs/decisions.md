@@ -11,3 +11,17 @@
 - src + scripts: one definition of each model and loop, testable with pytest, the standard layout for Python projects. Downside: needs `uv sync` (editable install) for the imports to work; the Gradescope upload has to keep the folder structure.
 
 **Choice:** 2 (src package + task scripts). Each script still follows the graded structure (header, functions, `main(argv)`, `__main__` guard).
+
+## D-02: Segmenting the handwritten-digit photo (Task 1F)
+
+**Options**
+1. **Crop each digit by hand** (ImageMagick or an image editor), as the assignment suggests.
+2. **Blue-colour threshold (HSV)**, then contours.
+3. **Adaptive grayscale threshold**, then contours, merging boxes that overlap horizontally.
+
+**Trade-offs**
+- Hand cropping: no code, but slow and has to be redone for every new photo.
+- HSV blue threshold: in theory it ignores pencil ghosts and shadow, but in practice the ink's saturation dropped to ~60 where the light was bright, which broke the 9 and the 0 into fragments (8/10 correct).
+- Adaptive threshold: compares each pixel with its own neighbourhood, so it copes with the uneven lighting. A large offset (C=40) rejects faint pencil. The paper edge and shadow have to be removed with size and border filters.
+
+**Choice:** 3. All 10 digits segment cleanly; 9/10 classified correctly (the crossed 7 is read as 9).
