@@ -1,0 +1,33 @@
+%% Task 1B: CNN for MNIST digit recognition (NeuralNetwork in src/recognition/models.py)
+flowchart LR
+    IN["Input image<br/>1 × 28 × 28"]:::io
+
+    subgraph FE["Feature extractor"]
+        direction LR
+        C1["conv1<br/>10 filters, 5×5<br/>→ 10 × 24 × 24"]:::conv
+        P1["max pool 2×2<br/>+ ReLU<br/>→ 10 × 12 × 12"]:::pool
+        C2["conv2<br/>20 filters, 5×5<br/>→ 20 × 8 × 8"]:::conv
+        D1["dropout<br/>p = 0.5"]:::drop
+        P2["max pool 2×2<br/>+ ReLU<br/>→ 20 × 4 × 4"]:::pool
+        C1 -- "feature maps" --> P1 -- "downsampled" --> C2 -- "feature maps" --> D1 -- "regularised" --> P2
+    end
+
+    subgraph CL["Classifier"]
+        direction LR
+        F0["flatten<br/>→ 320"]:::pool
+        FC1["fc1 Linear<br/>320 → 50<br/>+ ReLU"]:::fc
+        FC2["fc2 Linear<br/>50 → 10"]:::fc
+        SM["log_softmax<br/>→ 10 log-probabilities"]:::io
+        F0 -- "vector" --> FC1 -- "hidden" --> FC2 -- "scores" --> SM
+    end
+
+    IN -- "normalised pixels" --> C1
+    P2 -- "20 × 4 × 4" --> F0
+
+    classDef io fill:#e8e8e8,stroke:#888,color:#222
+    classDef conv fill:#cfe2ff,stroke:#5b8def,color:#222
+    classDef pool fill:#d4f4dd,stroke:#4caf6a,color:#222
+    classDef drop fill:#fff3c4,stroke:#d4a017,color:#222
+    classDef fc fill:#e6d9ff,stroke:#8a63d2,color:#222
+    style FE fill:#f7fbff,stroke:#5b8def
+    style CL fill:#fbf8ff,stroke:#8a63d2

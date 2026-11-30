@@ -50,7 +50,7 @@ Patch 4, stride 2 (169 tokens), embed dim 48, depth 4, 8 heads, MLP 128, dropout
 
 - **(a)** Best test accuracy dropped from 89.54% to 88.72% (−0.8 points). That's lower, but far less than "too little to learn". **Partly supported.**
 - **(b)** The winners were identical except for fc1 (200 vs 400, a dimension that showed no real trend). The winning settings did **not** change much. **Not supported.**
-- Removing dropout hurt more with less data: 83.2% vs 85.4% for dropout 0.5 at 30k, compared with 86.75% vs 87.5% at 50k. That fits the variance idea: less data means more overfitting, so regularization matters more.
+- Removing dropout hurt more with less data: 83.2% vs 86.0% for dropout 0.5 at 30k (−2.8 points), compared with 86.75% vs 87.5% at 50k (−0.7). That fits the variance idea: less data means more overfitting, so regularization matters more.
 - Round 2 changed no winners on 50/10/10 and only fc1 on 30/10/30, so the round-robin search had converged.
 
 ### Limitations
