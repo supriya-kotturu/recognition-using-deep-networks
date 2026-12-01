@@ -1,4 +1,5 @@
 # Supriya Kotturu — Project 5, Task 1A–D: train a CNN on MNIST digits, save plots and weights
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-21
 
 import csv
 import sys

@@ -1,4 +1,5 @@
 # Supriya Kotturu — Project 5, Extension: replace conv1 with a fixed Gabor filter bank and retrain the rest
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-30
 #
 # Question: how much of the CNN's accuracy depends on *learning* the first layer? Gabor filters are
 # hand-designed oriented edge/line detectors (a classic model of V1 simple cells); Task 2 showed the

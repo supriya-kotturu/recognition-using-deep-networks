@@ -2,6 +2,9 @@
 # Spring 2026
 # MNIST Transformer Class Template
 #
+# Completed by Supriya Kotturu, CS 5330 Fall 2026 — 2026-11-29
+# My changes: wrote NetTransformer.forward, and called _init_parameters() in __init__
+#
 #
 import sys
 import torch

@@ -1,4 +1,5 @@
 # Supriya Kotturu — Project 5, Task 5A: compare split methods before building a YOLO dataset
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-30
 #
 # Reuses the split functions from the provided coco2yolo-v2.py but only counts annotations per
 # split instead of copying images, so many method/divisions/seed combinations can be compared quickly.

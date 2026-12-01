@@ -1,4 +1,5 @@
 # Supriya Kotturu — Project 5, Task 1E: load the trained CNN and run it on the first 10 test digits
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-29
 
 import sys
 

@@ -1,4 +1,5 @@
 # Supriya Kotturu — Project 5, Task 4: automated round-robin sweep of CNN settings on Fashion MNIST
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-29
 
 import csv
 import sys
@@ -80,6 +81,7 @@ def round_robin(splits, device):
     best = dict(BASELINE)
     cache, rows = {}, []
 
+    # trains a config once (cached) and records it as a row for this round and swept dimension
     def evaluate_cfg(cfg, round_no, swept):
         key = config_key(cfg)
         if key not in cache:

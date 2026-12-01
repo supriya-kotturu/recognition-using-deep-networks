@@ -1,4 +1,5 @@
 # Supriya Kotturu — Project 5, Task 3: train the Vision Transformer on MNIST with the default config
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-29
 
 import csv
 import sys

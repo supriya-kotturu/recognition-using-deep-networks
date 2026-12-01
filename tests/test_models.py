@@ -1,3 +1,7 @@
+# Supriya Kotturu
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-29
+# Project 5: sanity tests for the network definitions
+
 import torch
 from recognition.models import NeuralNetwork
 

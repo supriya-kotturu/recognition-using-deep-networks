@@ -1,8 +1,13 @@
+# Supriya Kotturu
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-21
+# Project 5: the Task 1 CNN and the configurable CNN used by the Task 4 sweep
+
 import torch
 import torch.nn as nn 
 import torch.nn.functional as F 
 
 
+# the Task 1 CNN: two conv + pool blocks, then two fully connected layers
 class NeuralNetwork(nn.Module):
 
     # image           conv1 (10 filters, each 1×5×5)     conv2 (20 filters, each 10×5×5)
@@ -32,6 +37,7 @@ class NeuralNetwork(nn.Module):
         self.fc2 = nn.Linear(50, 10)
 
 
+    # computes a forward pass: image batch -> 10 log-probabilities per image
     def forward(self, x):
         # Max-pool over the first Conv layer with kernel size = 2 = stride
         x = F.relu(F.max_pool2d(self.conv1(x), 2))  # [N,10,12,12]

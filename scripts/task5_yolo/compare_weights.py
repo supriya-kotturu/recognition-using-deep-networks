@@ -1,4 +1,5 @@
 # Supriya Kotturu — Project 5, Extension: is best.pt really better than last.pt, and does the split matter?
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-30
 #
 # Evaluates both saved checkpoints of each training run on train/val/test with the provided
 # train_yolo.evaluate(), then writes one tidy CSV and a per-category test comparison.

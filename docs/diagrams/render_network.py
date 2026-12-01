@@ -1,4 +1,5 @@
 # Supriya Kotturu — Project 5: draws the Task 1B network diagram (PNG twin of task1b_network.mmd)
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-30
 # mermaid-cli was not available offline, so the PNG is drawn with matplotlib using the same
 # layout, labels and pastel colour per layer type as the Mermaid source.
 

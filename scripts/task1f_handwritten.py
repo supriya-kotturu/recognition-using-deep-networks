@@ -1,4 +1,5 @@
 # Supriya Kotturu — Project 5, Task 1F: classify my own handwritten digits with the trained CNN
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-29
 
 import sys
 

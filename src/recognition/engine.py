@@ -1,6 +1,11 @@
+# Supriya Kotturu
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-21
+# Project 5: training and evaluation loops shared by every task
+
 import torch
 import torch.nn.functional as F
 
+# trains for one epoch; returns (examples seen, batch loss) pairs for plotting and the updated count
 def train_epoch(model, loader, optimizer, device, seen = 0):
     model.train()
     history = []
@@ -14,6 +19,7 @@ def train_epoch(model, loader, optimizer, device, seen = 0):
         history.append((seen, loss.item()))
     return history, seen
 
+# returns mean loss and accuracy over a loader, with dropout off and no gradients
 @torch.no_grad()
 def evaluate(model, loader, device):
     model.eval()

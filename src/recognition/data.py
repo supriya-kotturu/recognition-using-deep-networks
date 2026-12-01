@@ -1,11 +1,17 @@
+# Supriya Kotturu
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-21
+# Project 5: dataset loading and normalization shared by every task
+
 import torch
 from torchvision import transforms
 
+# computes the training set's pixel mean and std, so test data never influences normalization
 def calculate_mean_std(dataset_cls):
     raw = dataset_cls("data", train=True, download=True)
     pixels = raw.data.float()/255
     return pixels.mean().item(), pixels.std().item()
 
+# returns the train and test sets, both normalized with the training statistics
 def load_datasets(dataset_cls):
     mean, std = calculate_mean_std(dataset_cls)
     transform = transforms.Compose([

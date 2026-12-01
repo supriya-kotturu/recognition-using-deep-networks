@@ -1,4 +1,5 @@
 # Supriya Kotturu — Project 5, Task 2: examine the trained CNN's first layer and its effect on an image
+# CS 5330 Computer Vision, Fall 2026 — 2026-11-29
 
 import sys
 
