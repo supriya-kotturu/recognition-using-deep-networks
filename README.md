@@ -14,7 +14,7 @@ This is Project 5 for CS 5330 Computer Vision at Northeastern University, Fall 2
 |---|---|
 | **Name** | Supriya Kotturu |
 | **Group members** | None (individual submission) |
-| **Time travel days used** | ✍️ _0 (update if you use any)_ |
+| **Time travel days used** | 0 |
 | **Videos** | None |
 | **Report** | `report.pdf` (source: [docs/report/report.md](docs/report/report.md)) |
 | **Operating system and IDE** | Windows 11, VS Code; Python 3.14, PyTorch 2.14 (CUDA 13.0); NVIDIA RTX 4060 Laptop GPU (8 GB) |
