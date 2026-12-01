@@ -321,9 +321,69 @@ What the results show:
 
 ## 7. Extensions
 
-None completed for this submission.
+### Extension 1: more dimensions in the Task 4 experiment
 
-<!-- If you add one later, describe it here with example images. -->
+The task asked for at least three dimensions. The sweep covered five (filters, dropout, fc1 size, batch size, activation), plus two additional experiments:
+- **Output head:** what happens when ReLU or sigmoid is applied to the final scores.
+- **Training-set size:** the whole sweep repeated on a second data split (30k / 10k / 30k).
+
+In total, 82 networks were trained; results are in Section 5.
+
+### Extension 2: a fixed Gabor filter bank as the first layer
+
+conv1's 10 learned filters were replaced with 10 hand-designed **Gabor filters**: 5 orientations (0°, 36°, 72°, 108°, 144°) × 2 phases. The *even* phase responds to lines and bars; the *odd* phase responds to edges. Each filter was shifted to zero mean, so it ignores flat regions, and scaled to the same size as the learned filters. conv1 was then **frozen**, and the rest of the network was trained with exactly the Task 1 settings (5 epochs, SGD, same seed). A check after training confirmed that conv1 had not changed.
+
+![Gabor filter bank](../../outputs/figures/ext_gabor_filters.png)
+
+*Figure 13. The Gabor bank: top row even (line) filters, bottom row odd (edge) filters. Left, the five filters; right, each one applied to the first training image, in the same order.*
+
+![Learned vs Gabor accuracy](../../outputs/figures/ext_gabor_accuracy.png)
+
+*Figure 14. Test accuracy per epoch, learned conv1 (Task 1) vs fixed Gabor conv1.*
+
+| First layer | Test accuracy after 1 epoch | Test accuracy after 5 epochs |
+|---|---|---|
+| Learned (Task 1) | 96.25% | 98.58% |
+| **Fixed Gabor** | **97.45%** | **98.92%** |
+
+The hand-designed first layer did slightly better, and learned faster in the first epoch, because its filters were useful from the start. This fits Task 2, where the learned filters also turned out to be rough oriented edge detectors. On MNIST, the later layers can build digit features from any reasonable set of edge detectors, so learning conv1 adds little. The 0.3-point gap comes from a single run, so it is within noise. The safe conclusion is "no worse", not "better".
+
+### Extension 3: YOLO design decisions (which weights, which split)
+
+Two questions:
+1. **best.pt vs last.pt.** Ultralytics keeps the epoch with the highest validation mAP50-95. With a small validation set, is that epoch really better on test than the final epoch?
+2. **Coverage s34 vs random s31.** Random s31 was the strongest random-split candidate from 5A. It has a bigger, fish-heavy test set (494 fish), but it puts 100 of the 117 `object` annotations into validation.
+
+I trained a second model on the random s31 split with exactly the same settings. Then I evaluated both checkpoints of both runs on all three sets, using the provided scoring code. The random-split run crashed once, at epoch 11, when Ultralytics rebuilds its data loader to switch mosaic off, because the Windows machine ran out of memory. It was retrained from scratch without worker processes rather than continued, so its learning-rate schedule matches the first run.
+
+| Run | Weights | Epoch | Train mAP50 | Val mAP50 | **Test mAP50** | Test mAP50-95 |
+|---|---|---|---|---|---|---|
+| Coverage s34 | best.pt | 9 | 0.887 | 0.345 | 0.305 | 0.201 |
+| Coverage s34 | last.pt | 20 | 0.953 | 0.285 | **0.336** | 0.230 |
+| Random s31 | best.pt | 18 | 0.932 | 0.523 | 0.371 | 0.272 |
+| Random s31 | last.pt | 20 | 0.939 | 0.398 | **0.423** | 0.321 |
+
+| Test mAP50 by category (last.pt) | Coverage s34 | Random s31 |
+|---|---|---|
+| seal | **0.938** (49) | 0.108 (19) |
+| fish | 0.613 (96) | **0.896** (494) |
+| cephalopod | 0.000 (23) | **0.579** (40) |
+| jellyfish | 0.440 (13) | 0.583 (54) |
+| bird | **0.417** (47) | 0.180 (61) |
+| crustacea | 0.030 (35) | 0.193 (35) |
+| cage | 0.252 (20) | – (0) |
+| object | 0.000 (9) | – (0) |
+
+*Numbers in brackets are the number of test instances.*
+
+**1. last.pt beat best.pt on test in both runs**, by 3 points (coverage) and 5 points (random). In both runs the "best" checkpoint had the higher validation score, but the lower test score. So validation mAP did not predict test mAP, which is the assignment's warning that the best epoch can be best partly by chance. In the coverage run, best.pt also came from epoch 9, before mosaic was switched off, so it missed the 10 epochs of training on realistic frames. With small validation sets, the last epoch is the safer default.
+
+**2. The two splits cannot be ranked by their overall test mAP.** Random s31's 0.423 looks better than coverage's 0.336, but the two test sets measure different things:
+- Random s31's test set is dominated by fish (494 instances, on which the model scores 0.90).
+- It has no cage or object examples, the two hardest categories. Coverage's test set includes them, and they score 0.25 and 0.
+- Per-category scores swing far more between splits than between checkpoints. Seal is 0.94 with one split and 0.11 with the other. Cephalopod is 0.00 with one and 0.58 with the other. The model learned these categories equally well in both cases (train mAP50 above 0.9); what changed is *which recording sessions* ended up in test.
+
+The conclusion: on data like this, the choice of split changes the evaluation more than the choice of checkpoint does. A single test number reflects the particular sessions in the test set as much as the model. A more honest estimate would average over several session-level splits, i.e. cross-validation by recording session.
 
 ---
 
@@ -343,7 +403,7 @@ None completed for this submission.
 - **Libraries:** PyTorch, torchvision, OpenCV, matplotlib, Ultralytics YOLO. Datasets: MNIST, Fashion MNIST, and the Marine Situ seattle-aquarium-pier data.
 - **AI assistance: Claude** (Anthropic's AI assistant, used through Claude Code) acted as a tutor and pair programmer.
   - **I typed, with Claude explaining each part:** the CNN class, the data loading and normalisation code (including computing the mean and standard deviation from the data), the Task 1 training and plotting code, and the transformer's forward method.
-  - **Claude wrote:** the Task 1E evaluation program, the handwritten-digit preprocessing (Task 1F), the Task 2 analysis program, the Task 3 training program, the Task 4 sweep (including the configurable CNN and GPU data loading), the Task 5 split-comparison program, the network diagram, and the first draft of this report's non-personal sections.
+  - **Claude wrote:** the Task 1E evaluation program, the handwritten-digit preprocessing (Task 1F), the Task 2 analysis program, the Task 3 training program, the Task 4 sweep (including the configurable CNN and GPU data loading), the Task 5 split-comparison program, the two extension programs (Gabor first layer; YOLO weight and split comparison), the network diagram, and the first draft of this report's non-personal sections.
   - **I made the design decisions** (recorded in `docs/decisions.md`): the project layout, which settings to sweep, the 30/10/30 split comparison, and the Task 5 dataset split. The overview, hypotheses and reflection are my own words.
 
 ✍️ Add anyone else you consulted (TAs, classmates, office hours).
