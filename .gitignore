@@ -17,3 +17,6 @@ outputs/runs/
 
 # raw handwriting photo: EXIF holds GPS location and the repo is public
 data/handwritten/*.jpg
+
+# Ultralytics writes here when project= is relative
+/runs/
