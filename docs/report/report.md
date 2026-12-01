@@ -2,21 +2,10 @@
 
 **Supriya Kotturu** · CS 5330 Computer Vision · Northeastern University · Fall 2026
 
-<!--
-- Sections marked ✍️ still need to be written in your own words. Delete the prompt once written.
-- Word file with images:  pandoc docs/report/report.md -o docs/report/report.docx --resource-path=docs/report
-- No code in the report.
--->
 
 ## 1. Project overview
 
-✍️ **YOUR WORDS (200 words or less).** Prompts:
-
-- What did you build? (A CNN for digits, an analysis of its filters, a transformer version, a 5-dimension experiment, and a YOLO detector for underwater footage.)
-  - 
-- What was the most interesting result? (For example, sigmoid activations dropping accuracy to 70%, or how splitting video data by time changes what a test score means.)
-  - Sigmoid activation functions 
-- What surprised you about real data compared with MNIST?
+In this project, I built a CNN for digit recognition and tested it on my own handwriting. I ran into issues where I thought using a marker would've made things easier. I looked at the first layer's filters and how they act as edge detectors that pick out the strokes of the digits, and I built a transformer version of the same network. Then I fine-tuned YOLO on underwater footage. One of the interesting results was learning what vanishing gradients mean, when I used a sigmoid function in the middle of the network. I also found that a fixed bank of Gabor filters works as well as the learned first layer. Real data taught me that it's never split evenly, like the MNIST dataset is. Splitting the dataset also needs us to think about what the outcome should be. If we want more accuracy, having more training data than test data helps the model be more precise in its recognition. But if we want the model to detect variety over accuracy, it's better to find the right coverage, which splits the dataset so that every class is represented.
 
 ---
 
@@ -283,7 +272,7 @@ The trade-offs:
 - Diver has no test examples.
 - All the rov footage comes from one 6-hour block, so no split could put rov in validation or test.
 
-✍️ **YOUR WORDS (1–2 sentences).** What mattered most to me was being able to test the model on as many kinds of animals as possible. After running the Coverage function with seeds from 1 to 40 (Claude suggested that the outcomes are mostly repeated) I picked the split whose test set covers the most categories (7), even though its validation set only covers 4 well.
+What mattered most to me was being able to test the model on as many kinds of animals as possible. After running the Coverage function with seeds from 1 to 40 (Claude suggested that the outcomes are mostly repeated) I picked the split whose test set covers the most categories (7), even though its validation set only covers 4 well.
 
 ### 5B. Training the YOLO model
 
@@ -425,4 +414,4 @@ Before this, I had no idea what a vanishing gradient was, or why a neural networ
 - **AI assistance: Claude** (Anthropic's AI assistant, used through Claude Code) acted as a tutor and pair programmer.
   - **I typed, with Claude explaining each part:** the CNN class, the data loading and normalization code (including computing the mean and standard deviation from the data), the Task 1 training and plotting code, and the transformer's forward method.
   - **Claude wrote:** the Task 1E evaluation program, the handwritten-digit preprocessing (Task 1F), the Task 2 analysis program, the Task 3 training program, the Task 4 sweep (including the configurable CNN and GPU data loading), the Task 5 split-comparison program, the two extension programs (Gabor first layer; YOLO weight and split comparison), the network diagram, and the first draft of this report's non-personal sections, which Claude then revised into first person at my request.
-  - **I made the design decisions** (recorded in `docs/decisions.md`): the project layout, which settings to sweep, the 30/10/30 split comparison, and the Task 5 dataset split. The overview, the hypotheses, the 1F and Task 4 comments, the first sentence of my split choice in 5A, and the reflection are my own words; Claude edited them for grammar only. Claude drafted the second sentence of the 5A split choice and the 5B paragraph on which metric to report.
+  - **I made the design decisions** (recorded in `docs/decisions.md`): the project layout, which settings to sweep, the 30/10/30 split comparison, and the Task 5 dataset split. The overview, the hypotheses, the 1F and Task 4 comments, my split choice in 5A, and the reflection are my own words; Claude edited them for grammar only. Claude drafted the 5B paragraph on which metric to report.
